@@ -1,0 +1,74 @@
+# PROGRESS.md — Estado y Decisiones del Portafolio
+
+## Estado actual
+
+- **Fase:** Build completo, revisión final aplicada, sistema de diseño documentado y datos de contacto confirmados.
+- **Rama activa:** `main` (repositorio inicializado sin historial de commits todavía).
+- **Build:** `npm run build` y `npm run lint` pasan sin errores.
+- **Última actualización:** 2026-12-17 (segunda pasada: contacto real y ajuste de 320 px).
+
+## Decisiones tomadas
+
+- **Dirección visual:** *Riel de emisión* (placa espectral de instrumento). Fondo carbón `#131417`, tinta hueso `#d9d3c6`, amarillo sodio `#f2c94c` y azul instrumento `#7fb3d5`; Barlow Condensed para display, Barlow para cuerpo y JetBrains Mono para etiquetas. Contrato completo en `.impeccable/surfaces/index-html.md`.
+- **Composición:** navbar superior fijo (no sidebar, a pedido del propietario), hero primero con nombre destacado, resumen y placa de retrato 4:5 al costado, y cinta-índice de los siete proyectos en el primer pliego de escritorio.
+- **Datos personales una sola vez:** nombre, rol, ubicación y formación aparecen una única vez; la ubicación vive en la cabecera de la placa de retrato.
+- **Orden de acciones:** Escribir por email (primaria), Ver GitHub, Ver LinkedIn.
+- **Proyectos:** solo los siete reales de `AGENTS.md`, con SIGEP CODAINI como caso estrella y esquemas técnicos referenciales dibujados en CSS/HTML/SVG (sin capturas falsas).
+- **Stack:** lista cerrada de `AGENTS.md`; 35 iconos SVG locales en `public/tech/`, incluidos Claude Code y OpenCode.
+- **Dependencias:** solo React, React DOM y `lucide-react`; sin librerías de animación, estado ni UI. Animaciones con CSS e IntersectionObserver, respetando `prefers-reduced-motion`.
+- **Honestidad de datos:** correo (`gabo180206@gmail.com`), GitHub y LinkedIn ya están confirmados y se renderizan como enlaces activos. La foto y los enlaces de repositorio/demo de los proyectos siguen como `null` + `TODO` en `src/data/` y la interfaz los muestra como pendientes (borde discontinuo y tag `pendiente`), nunca como enlaces de ejemplo activos.
+- **Sistema de diseño:** documentado en `DESIGN.md` (formato oficial con tokens en frontmatter) y `.impeccable/design.json` (sidecar de tokens, sombras, movimiento y componentes).
+- **Dirección y revisión:** build guiado por código (`buildPath: code`) sin generación de imágenes; capturas de revisión en `.impeccable/review/`.
+
+## Completado
+
+- [x] Inicializar Vite + React + TypeScript + Tailwind CSS v4 con configuración estricta y ESLint.
+- [x] Crear interfaces en `src/types/portfolio.ts` sin `any`.
+- [x] Cargar datos reales en `src/data/profile.ts`, `src/data/projects.ts` y `src/data/skills.ts`; correo, GitHub y LinkedIn confirmados por el propietario.
+- [x] Autoalojar tipografías en `public/fonts/` (solo subsets latin usados).
+- [x] Construir componentes base: `Reveal`, `SectionIntro`, `ContactActions`, `BrandIcons`, `LogoMark`, `SpectrumRail`, `ProjectSchematic`.
+- [x] Construir secciones: Navbar, Hero, Projects, Skills, About, Contact y Footer.
+- [x] Implementar menú móvil accesible, scroll suave, sección activa, progreso de scroll y revelados por scroll.
+- [x] Eliminar kickers/eyebrows sobre los títulos y subir todo el texto funcional a ≥11 px.
+- [x] Verificar responsive en 1920×1080, 1440×900, 1366×768, 1024×768, 768×1024, 390×844, 375×667, 360×800 y 320×700 sin desbordes horizontales.
+- [x] Corregir a 320 px el pie de placa (botones anterior/siguiente), las capas del esquema SIGEP y las pestañas del ERP para que ninguna pieza se salga de su contenedor.
+- [x] Limpiar los comentarios `TODO` de `src/data/profile.ts` una vez confirmados el correo y LinkedIn.
+- [x] Verificar las siete placas de proyecto en escritorio y móvil (selección, `aria-pressed`, anterior/siguiente, esquemas sin desbordes).
+- [x] Verificar accesibilidad básica: skip link con foco visible, foco amarillo, `aria-expanded` del menú, bloqueo de scroll y cierre con Escape.
+- [x] Verificar `prefers-reduced-motion` (todo el contenido visible, sin animaciones).
+- [x] Aplicar la ronda de correcciones de la revisión final: estados pendientes honestos, numeración `00 — RETRATO`, copia pública neutral, sombra suave en la papeleta SIVOP y grano fílmico/estrías verticales en el fondo.
+- [x] Escribir `DESIGN.md` y `.impeccable/design.json`.
+- [x] Ejecutar `npm run build` y `npm run lint` después de la última edición.
+
+## Verificación (última pasada)
+
+- **Build:** `tsc -b && vite build` correcto (CSS ~63,3 kB, JS ~266 kB antes de gzip).
+- **Lint:** `eslint .` sin errores.
+- **First viewport:** `impeccable first-viewport` con todas las comprobaciones en `ok`; tesis del hero al 100 % en 1440×900 y 66 % en 390×844; acción primaria (email) completamente dentro del pliego y con destino real (`mailto:`).
+- **Detector de URL:** 3 hallazgos, todos dispositivos legítimos del mundo (bloom cian de la línea de Mercamax, halo radial de sodio del fondo y retícula de instrumento); el escaneo de `src` + `index.html` devuelve `[]`.
+- **Interacción (CDP):** cero desbordes en 1440×900, 390×844 y 320×700; las tres acciones del hero son enlaces activos (`mailto:` y LinkedIn/GitHub) y solo quedan 2 estados pendientes (foto y enlaces de proyecto); siete placas sin elementos escapados, menú móvil correcto, skip link y foco visibles, movimiento reducido correcto, `consoleErrors: []`.
+- **320 px:** comprobación específica de las siete placas y sus esquemas tras el ajuste: `plateOverflow 0`, `schOverflow 0` y `escaped 0` en todos los casos.
+- **Capturas finales:** `.impeccable/review/desktop.png`, `mobile.png`, `build-v10/*`, `build-v10-full/*` y `state-check-final-v3/*` (incluye hero y placas a 320 px).
+
+## Pendiente (próximo paso)
+
+- [ ] Reemplazar `profile.photoUrl` (`null` → ruta de la foto real, por ejemplo `/foto-gabriel.jpg`).
+- [ ] Reemplazar en cada proyecto `repoUrl`, `demoUrl` e `imageUrl` (`null` → URLs/rutas reales) en `src/data/projects.ts`.
+- [ ] Revisar el texto de los siete proyectos con el propietario si cambia el alcance.
+- [ ] Inicializar el historial de Git siguiendo el flujo de `AGENTS.md` (commit inicial en `main`, luego `development` y ramas `feature/*`). El `.gitignore` ya excluye `.opencode/` y los artefactos pesados de `.impeccable/`.
+- [ ] Abordar en ramas aparte los cambios de contenido que el propietario quiera quitar, modificar o agregar.
+- [ ] Desplegar en Vercel cuando la foto y los enlaces de proyecto estén confirmados.
+
+## Commits propuestos (atómicos, en español)
+
+1. `chore: configurar Vite, React, TypeScript y Tailwind CSS`
+2. `feat: agregar tipografías autoalojadas y sistema de estilos`
+3. `feat: definir tipos y datos reales del portafolio`
+4. `feat: crear componentes base de interfaz e iconos de tecnologías`
+5. `feat: construir navbar y portada con placa de retrato`
+6. `feat: agregar sección de proyectos con riel espectral y esquemas`
+7. `feat: construir secciones de stack, perfil y contacto`
+8. `feat: ensamblar la página con scroll activo y revelados`
+9. `docs: documentar el sistema de diseño y el estado del proyecto`
+
+> No se han creado ramas, commits ni pushes desde el agente. Los mensajes anteriores son una propuesta para ejecutar manualmente.

@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T12:00:00.000Z",
+  "title": "Design System: Portafolio Gabriel Andre Romero Rosales",
+  "extensions": {
+    "colorMeta": {
+      "ground": { "role": "neutral", "displayName": "Carbón", "canonical": "#131417", "tonalRamp": ["#0b0c0e", "#131417", "#1b1d22", "#262930", "#363a43", "#525761", "#7e838d", "#b9bcc2"] },
+      "ground-deep": { "role": "neutral", "displayName": "Carbón profundo", "canonical": "#0f1013", "tonalRamp": ["#08090a", "#0f1013", "#16181c", "#21242a", "#30343c", "#4a4f59", "#787d87", "#b6b9c0"] },
+      "surface": { "role": "neutral", "displayName": "Superficie", "canonical": "#1a1c20", "tonalRamp": ["#0d0e10", "#15171a", "#1a1c20", "#22252b", "#30343c", "#4a4e57", "#787c85", "#b5b8be"] },
+      "surface-2": { "role": "neutral", "displayName": "Superficie 2", "canonical": "#21242a", "tonalRamp": ["#101114", "#181a1e", "#21242a", "#2a2e35", "#393e47", "#565c66", "#848993", "#bcc0c6"] },
+      "line": { "role": "neutral", "displayName": "Línea", "canonical": "#343840", "tonalRamp": ["#16181c", "#202329", "#2a2d34", "#343840", "#474c56", "#646a75", "#9599a2", "#c7cad0"] },
+      "line-strong": { "role": "neutral", "displayName": "Línea fuerte", "canonical": "#4a4f59", "tonalRamp": ["#1d2025", "#2a2d34", "#373b43", "#4a4f59", "#5f6570", "#7e848f", "#a9aeb6", "#d3d6da"] },
+      "bone": { "role": "neutral", "displayName": "Hueso", "canonical": "#d9d3c6", "tonalRamp": ["#2a2825", "#45423c", "#645f56", "#8b857a", "#b1aba0", "#d9d3c6", "#e9e5dc", "#f7f5f0"] },
+      "bone-dim": { "role": "neutral", "displayName": "Hueso atenuado", "canonical": "#c7c2b7", "tonalRamp": ["#272522", "#403d38", "#5c5850", "#7f7a70", "#a39e93", "#c7c2b7", "#ddd9d0", "#f1efea"] },
+      "muted": { "role": "neutral", "displayName": "Atenuado", "canonical": "#a3a6ad", "tonalRamp": ["#222428", "#363940", "#4e525a", "#666b74", "#838891", "#a3a6ad", "#c2c5ca", "#e2e4e7"] },
+      "faint": { "role": "neutral", "displayName": "Tenue", "canonical": "#8f939b", "tonalRamp": ["#1f2125", "#31343a", "#474b52", "#5d6169", "#777b83", "#8f939b", "#b3b6bc", "#d8dade"] },
+      "yellow": { "role": "primary", "displayName": "Amarillo sodio", "canonical": "#f2c94c", "tonalRamp": ["#2e2508", "#4f3e0d", "#7a6014", "#a8841c", "#d4aa2c", "#f2c94c", "#f7da7a", "#fcebb8"] },
+      "yellow-soft": { "role": "primary", "displayName": "Sodio suave", "canonical": "#f8dd8a", "tonalRamp": ["#332a10", "#574718", "#857022", "#b39932", "#d9c05a", "#f8dd8a", "#fbe8ad", "#fdf5d8"] },
+      "blue": { "role": "secondary", "displayName": "Azul instrumento", "canonical": "#7fb3d5", "tonalRamp": ["#1b2a35", "#2b4457", "#3c607b", "#4f80a2", "#6b9bbf", "#7fb3d5", "#a7cbe2", "#d3e6f1"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Nombre en el hero, una sola vez en la página." },
+      "headline": { "displayName": "Headline", "purpose": "Títulos de sección con `section-title`." },
+      "title": { "displayName": "Title", "purpose": "Nombre del proyecto dentro de su placa." },
+      "group": { "displayName": "Group", "purpose": "Título de grupo de herramientas." },
+      "role": { "displayName": "Role", "purpose": "Rol del autor debajo del nombre." },
+      "body": { "displayName": "Body", "purpose": "Texto base del documento." },
+      "lede": { "displayName": "Lede", "purpose": "Resumen del hero, descripciones de sección y párrafos destacados." },
+      "action": { "displayName": "Action", "purpose": "Etiquetas de botones, CTA y enlaces de acción." },
+      "label": { "displayName": "Label", "purpose": "Etiquetas mono de placas, índices, contadores y estados." }
+    },
+    "shadows": [
+      { "name": "primary-halo", "value": "0 10px 24px -14px rgba(242, 201, 76, 0.45)", "purpose": "Botón primario en reposo." },
+      { "name": "primary-halo-hover", "value": "0 14px 28px -14px rgba(242, 201, 76, 0.55)", "purpose": "Botón primario en hover." },
+      { "name": "header-scrolled", "value": "0 12px 30px -22px rgba(0, 0, 0, 0.9)", "purpose": "Cabecera fija al hacer scroll." },
+      { "name": "photo-plate", "value": "14px 22px 44px -24px rgba(0, 0, 0, 0.85)", "purpose": "Placa de retrato del hero." },
+      { "name": "plate", "value": "10px 16px 34px -24px rgba(0, 0, 0, 0.9)", "purpose": "Placa de proyecto y papeleta SIVOP." },
+      { "name": "radio-inset", "value": "inset 0 0 0 2.5px #101215", "purpose": "Anillo interior de selección en controles tipo radio." }
+    ],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Entradas de hero, líneas, placas, menú y hover de iconos." },
+      { "name": "hero-in", "value": "hero-in 0.95s cubic-bezier(0.16, 1, 0.3, 1) both", "purpose": "Subida inicial de bloques del hero con retraso `--d`." },
+      { "name": "line-rise", "value": "line-rise 1.1s cubic-bezier(0.16, 1, 0.3, 1) both", "purpose": "Crecimiento vertical de líneas de emisión." },
+      { "name": "plate-in", "value": "plate-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both", "purpose": "Reentrada de la placa de proyecto al cambiar de selección." },
+      { "name": "dot-pulse", "value": "dot-pulse 2.4s ease-in-out infinite", "purpose": "Pulso lento del marcador de estado." },
+      { "name": "menu-in", "value": "menu-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) both", "purpose": "Apertura del menú móvil de pantalla completa." },
+      { "name": "reveal", "value": "opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms), filter 0.85s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms)", "purpose": "Revelado por IntersectionObserver con `data-reveal-state`." },
+      { "name": "reduced-motion", "value": "@media (prefers-reduced-motion: reduce)", "purpose": "Desactiva animaciones, transiciones y estados ocultos de revelado." }
+    ],
+    "breakpoints": [
+      { "name": "xs", "value": "560px" },
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1400px" }
+    ],
+    "container": { "maxWidth": "1320px", "padding": ["20px", "32px", "40px"] },
+    "spacing": [
+      { "name": "xs", "value": "8px" },
+      { "name": "sm", "value": "12px" },
+      { "name": "md", "value": "18px" },
+      { "name": "lg", "value": "28px" },
+      { "name": "section", "value": "clamp(4.5rem, 8vw, 7.5rem)" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acción principal (correo) cuando el enlace está configurado; recta, amarillo sodio.",
+      "html": "<a class=\"ds-btn-primary\" href=\"mailto:hola@ejemplo.com\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"0\"></rect><path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\"></path></svg><span>Escribir por email</span></a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 20px; border: 1px solid #f2c94c; background-color: #f2c94c; color: #16171a; font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 15px; font-weight: 600; line-height: 1.2; letter-spacing: 0.01em; text-decoration: none; white-space: nowrap; box-sizing: border-box; box-shadow: 0 10px 24px -14px rgba(242, 201, 76, 0.45); transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease; } .ds-btn-primary:hover { background-color: #f7d569; border-color: #f7d569; transform: translateY(-2px); box-shadow: 0 14px 28px -14px rgba(242, 201, 76, 0.55); } .ds-btn-primary:active { transform: translateY(0); } .ds-btn-primary:focus-visible { outline: 2px solid #f2c94c; outline-offset: 3px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Acción secundaria activa (GitHub, LinkedIn configurado).",
+      "html": "<a class=\"ds-btn-outline\" href=\"https://github.com/GR-Codes18\" target=\"_blank\" rel=\"noopener noreferrer\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z\"></path></svg><span>Ver GitHub</span><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg></a>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 20px; border: 1px solid #4a4f59; background-color: rgba(255, 255, 255, 0.015); color: #d9d3c6; font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 15px; font-weight: 600; line-height: 1.2; letter-spacing: 0.01em; text-decoration: none; white-space: nowrap; box-sizing: border-box; transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-outline:hover { background-color: rgba(255, 255, 255, 0.055); border-color: #d9d3c6; transform: translateY(-2px); } .ds-btn-outline:active { transform: translateY(0); } .ds-btn-outline:focus-visible { outline: 2px solid #f2c94c; outline-offset: 3px; }"
+    },
+    {
+      "name": "Pending Contact Action",
+      "kind": "button",
+      "refersTo": "button-primary-pending",
+      "description": "Estado honesto para email/LinkedIn sin configurar: no interactivo, borde discontinuo y tag mono.",
+      "html": "<span class=\"ds-btn-pending\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"0\"></rect><path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\"></path></svg><span>Escribir por email</span><span class=\"ds-btn-pending-tag\">pendiente</span></span>",
+      "css": ".ds-btn-pending { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 16px; border: 1px dashed rgba(242, 201, 76, 0.5); background-color: rgba(242, 201, 76, 0.08); color: #f8dd8a; font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 15px; font-weight: 600; line-height: 1.2; box-sizing: border-box; cursor: default; } .ds-btn-pending-tag { display: inline-flex; align-items: center; gap: 5px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; font-weight: 500; line-height: 1; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; } .ds-btn-pending-tag::before { content: ''; width: 5px; height: 5px; background: currentColor; opacity: 0.75; }"
+    },
+    {
+      "name": "Navbar CTA",
+      "kind": "nav",
+      "refersTo": "button-nav",
+      "description": "Botón compacto de email en la cabecera fija (visible desde 640 px).",
+      "html": "<a class=\"ds-btn-nav\" href=\"mailto:hola@ejemplo.com\"><span>Escribir por email</span><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg></a>",
+      "css": ".ds-btn-nav { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 16px; background-color: #f2c94c; color: #16171a; font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 14px; font-weight: 600; line-height: 1; text-decoration: none; white-space: nowrap; box-sizing: border-box; box-shadow: 0 12px 30px -22px rgba(0, 0, 0, 0.9); transition: background-color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-nav:hover { background-color: #f7d569; transform: translateY(-1px); } .ds-btn-nav:focus-visible { outline: 2px solid #f2c94c; outline-offset: 3px; }"
+    },
+    {
+      "name": "Tech Tile",
+      "kind": "card",
+      "refersTo": "tech-tile",
+      "description": "Celda del mosaico de herramientas con icono local de 28 px en recuadro de 46 px.",
+      "html": "<div class=\"ds-tech-tile\"><span class=\"ds-tech-tile-icon\"><svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#7fb3d5\" stroke-width=\"1.8\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M3.5 12h17M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"></path></svg></span><span class=\"ds-tech-tile-name\">Herramienta</span></div>",
+      "css": ".ds-tech-tile { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 14px; min-height: 112px; padding: 14px 12px; border-right: 1px solid #343840; border-bottom: 1px solid #343840; background: rgba(255, 255, 255, 0.012); box-sizing: border-box; transition: background-color 0.3s ease, border-color 0.3s ease; } .ds-tech-tile:hover { background: rgba(255, 255, 255, 0.035); border-color: #4a4f59; } .ds-tech-tile-icon { display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid #3c414a; background: #1e2126; transition: border-color 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-tech-tile:hover .ds-tech-tile-icon { border-color: #4a4f59; transform: translateY(-2px); } .ds-tech-tile-name { font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 13px; font-weight: 500; line-height: 1.2; color: #d9d3c6; }"
+    },
+    {
+      "name": "Spectrum Rail Item",
+      "kind": "custom",
+      "description": "Línea de emisión seleccionable del espectro: índice mono, línea vertical con bloom del color del proyecto y nombre.",
+      "html": "<button type=\"button\" class=\"ds-spectrum-item is-active\" aria-pressed=\"true\" style=\"--ds-line: #f2c94c;\"><span class=\"ds-spectrum-line\" aria-hidden=\"true\"></span><span class=\"ds-spectrum-index\">01</span><span class=\"ds-spectrum-name\">SIGEP</span></button>",
+      "css": ".ds-spectrum-item { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 8px; min-height: 168px; padding: 0 6px 14px; border: 0; border-top: 2px solid transparent; background: transparent; color: #8f939b; font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; cursor: pointer; box-sizing: border-box; } .ds-spectrum-line { flex: 1 1 auto; width: 2px; min-height: 84px; background: var(--ds-line); box-shadow: 0 0 16px 1px color-mix(in srgb, var(--ds-line) 55%, transparent); } .ds-spectrum-index { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.12em; line-height: 1; } .ds-spectrum-name { font-family: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif; font-size: 15px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; line-height: 1; } .ds-spectrum-item.is-active { color: #f2c94c; border-top-color: var(--ds-line); background: linear-gradient(180deg, rgba(217, 211, 198, 0.045), transparent 70%); } .ds-spectrum-item.is-active .ds-spectrum-index { color: #f2c94c; } .ds-spectrum-item:focus-visible { outline: 2px solid #f2c94c; outline-offset: -2px; }"
+    },
+    {
+      "name": "Project Plate",
+      "kind": "card",
+      "description": "Placa reglada del proyecto activo: borde de 1 px, línea superior del color del proyecto y cabecera mono.",
+      "html": "<article class=\"ds-plate\" style=\"--ds-line: #f2c94c;\"><header class=\"ds-plate-head\"><span>PLACA 01 / 07</span><span class=\"ds-plate-badge\">Caso estrella</span><span class=\"ds-plate-line\">LÍNEA 01</span></header><div class=\"ds-plate-body\"><p class=\"ds-plate-tagline\">Gestión de practicantes con IA explicable</p><h3 class=\"ds-plate-name\">SIGEP CODAINI</h3><p class=\"ds-plate-desc\">Plataforma web de gestión de practicantes con arquitectura en capas, flujo Kanban y evaluación de CVs asistida por IA explicable.</p></div></article>",
+      "css": ".ds-plate { position: relative; overflow: hidden; border: 1px solid #343840; background: linear-gradient(160deg, #1c1f24 0%, #16181c 58%, #15171a 100%); box-shadow: 10px 16px 34px -24px rgba(0, 0, 0, 0.9); box-sizing: border-box; } .ds-plate::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, var(--ds-line), transparent 62%); } .ds-plate-head { display: flex; align-items: center; gap: 12px; padding: 14px 24px; border-bottom: 1px solid #343840; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #8f939b; } .ds-plate-badge { padding: 5px 9px; background: color-mix(in srgb, var(--ds-line) 14%, transparent); border: 1px solid color-mix(in srgb, var(--ds-line) 45%, transparent); color: var(--ds-line); } .ds-plate-line { margin-left: auto; color: var(--ds-line); } .ds-plate-body { padding: 26px 24px 30px; } .ds-plate-tagline { margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.11em; text-transform: uppercase; color: var(--ds-line); } .ds-plate-name { margin: 12px 0 0; font-family: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif; font-size: 2.4rem; font-weight: 700; line-height: 0.9; letter-spacing: -0.005em; text-transform: uppercase; color: #d9d3c6; } .ds-plate-desc { margin: 16px 0 0; max-width: 58ch; font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 16px; line-height: 1.55; color: #c7c2b7; }"
+    },
+    {
+      "name": "Photo Plate",
+      "kind": "card",
+      "description": "Placa de retrato 4:5 del hero con cabecera, retícula de instrumento y estado pendiente visible.",
+      "html": "<figure class=\"ds-photo-plate\"><div class=\"ds-photo-top\"><span>PLACA 00 - RETRATO</span><span>Lima, Perú</span></div><div class=\"ds-photo-body\"><span class=\"ds-photo-monogram\">GAR</span><span class=\"ds-photo-hint\">Retrato pendiente de publicar</span><span class=\"ds-photo-pending\">Foto pendiente</span></div><div class=\"ds-photo-foot\"><span>00</span><span class=\"ds-photo-rule\"></span><span>Retrato</span></div></figure>",
+      "css": ".ds-photo-plate { display: flex; flex-direction: column; width: 100%; max-width: 360px; margin: 0; border: 1px solid #343840; background: linear-gradient(170deg, #1c1e23, #16181c 70%); box-shadow: 14px 22px 44px -24px rgba(0, 0, 0, 0.85); box-sizing: border-box; } .ds-photo-top, .ds-photo-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 16px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #8f939b; } .ds-photo-top { border-bottom: 1px solid #343840; } .ds-photo-foot { border-top: 1px solid #343840; color: #f2c94c; } .ds-photo-body { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; aspect-ratio: 4 / 5; background-image: repeating-linear-gradient(90deg, rgba(217, 211, 198, 0.05) 0 1px, transparent 1px 34px), repeating-linear-gradient(0deg, rgba(217, 211, 198, 0.05) 0 1px, transparent 1px 34px); } .ds-photo-monogram { font-family: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif; font-size: 3.2rem; font-weight: 800; letter-spacing: 0.02em; color: transparent; -webkit-text-stroke: 1px rgba(217, 211, 198, 0.32); } .ds-photo-hint { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #a3a6ad; } .ds-photo-pending { display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border: 1px solid rgba(242, 201, 76, 0.55); background: rgba(242, 201, 76, 0.08); color: #f8dd8a; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; } .ds-photo-rule { flex: 1; height: 1px; background: #343840; }"
+    },
+    {
+      "name": "Pending Project Link",
+      "kind": "custom",
+      "description": "Enlace de repositorio o demo no confirmado: mismo tamaño que el enlace activo, borde discontinuo y texto tenue.",
+      "html": "<span class=\"ds-link-pending\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3\"></path></svg><span>Repositorio · URL pendiente</span></span>",
+      "css": ".ds-link-pending { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px dashed #40454e; background: transparent; color: #8f939b; font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 13.5px; font-weight: 500; line-height: 1.2; box-sizing: border-box; cursor: default; }"
+    },
+    {
+      "name": "Section Label",
+      "kind": "chip",
+      "description": "Etiqueta mono de placa o grupo (siempre ≥11 px, mayúsculas, tracking 0.16em).",
+      "html": "<span class=\"ds-label\">Espectro de proyectos</span>",
+      "css": ".ds-label { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 11px; font-weight: 500; line-height: 1; letter-spacing: 0.16em; text-transform: uppercase; color: #a3a6ad; } .ds-label::before { content: ''; width: 5px; height: 5px; background: #f2c94c; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "El Riel de Emisión",
+    "overview": "El portafolio se comporta como una placa espectroscópica de instrumento: el fondo es carbón, la estructura son filetes de 1 px y retículas de medición, y cada proyecto se dibuja como una línea de emisión vertical que sube desde una línea base. SIGEP CODAINI es la línea doble de sodio —amarilla, más alta y más brillante— y por eso abre la placa principal. El resto de las líneas son colores espectrales propios de cada proyecto.\n\nLa tipografía hace el trabajo de masthead: Barlow Condensed en mayúsculas sostiene el nombre y los títulos de sección; Barlow conduce la lectura; JetBrains Mono rotula índices, placas, contadores y estados. El amarillo sodio se reserva para la acción primaria, la línea activa y las marcas pequeñas; el azul instrumento señala el rol y las líneas de datos. No hay tarjetas redondeadas, sombras duras ni decoración fuera del mundo de la placa.\n\nRechazos confirmados: la grilla genérica de tarjetas, el héroe centrado de plantilla y la barra lateral (sustituida por un navbar superior a pedido del propietario). El mundo referencia tableros de emisión con grano, retículas y brillos verticales; la versión construida usa CSS/SVG (grano `feTurbulence`, retículas, blooms) sin rasters.",
+    "keyCharacteristics": [
+      "Fondo carbón `#131417` con halo radial de sodio y retícula de instrumento.",
+      "Filetes y bordes de 1 px; esquinas rectas en todo el sistema salvo marcadores circulares.",
+      "Líneas de emisión verticales con bloom propio por proyecto y cinta-índice de siete placas.",
+      "Placado reglado (placas de retrato, proyecto y esquemas) con etiquetas mono de 11 px.",
+      "Movimiento contenido: subida de línea, entrada de placa y revelado por scroll; se desactiva con `prefers-reduced-motion`."
+    ],
+    "rules": [
+      { "name": "The Sodium Doublet Rule", "body": "El amarillo sodio pertenece a SIGEP CODAINI, a la acción primaria y a las marcas de estado activo; nunca se usa como fondo extenso ni como decoración genérica.", "section": "colors" },
+      { "name": "The One Spectrum Rule", "body": "Cada proyecto posee un único color de emisión definido en `src/data/projects.ts` (`#f2c94c` SIGEP, `#a78bfa` ERP, `#7fb3d5` CloudOps, `#58c9d6` Mercamax, `#6fd08c` SIVOP, `#f2995c` Vocales, `#ef6b6b` Deserción) y ese color se propaga a su línea, su bloom, su chip activo y su esquema; no se intercambian entre proyectos.", "section": "colors" },
+      { "name": "The Hairline Instrument Rule", "body": "La jerarquía se construye con filetes de 1 px, pasos tonales de superficie y etiquetas mono; cualquier bloque nuevo se apoya en bordes rectos y retícula, no en sombras ni radios.", "section": "colors" }
+    ],
+    "dos": [
+      "Do reservar el amarillo sodio (`#f2c94c`) para la acción primaria, SIGEP, estados activos, foco y selección.",
+      "Do usar el color de emisión del proyecto (`lineColor`) en su línea, bloom, chip activo y esquema.",
+      "Do construir estructura con filetes de 1 px (`#343840` / `#4a4f59`), pasos tonales de superficie y etiquetas mono de 11 px.",
+      "Do mantener las esquinas en 0 y los botones con altura mínima de 48 px (42 px en el CTA del navbar).",
+      "Do mostrar estados pendientes honestos con borde discontinuo, tag `pendiente` y texto visible en lugar de enlaces de ejemplo activos.",
+      "Do respetar `prefers-reduced-motion` desactivando animaciones y revelados."
+    ],
+    "donts": [
+      "Don't usar `border-radius` distinto de `50%` en marcadores o radios; no hay tarjetas redondeadas.",
+      "Don't introducir sombras duras de desplazamiento (`0 4px 0`), degradados neón ajenos al espectro ni tarjetas flotantes genéricas.",
+      "Don't repetir el nombre, el rol, la ubicación o la formación en más de un lugar de la página.",
+      "Don't colocar etiquetas pequeñas (kickers, eyebrows o numeración de sección) encima de los títulos: cada sección abre directamente con su `h2` y el hero con su `h1`.",
+      "Don't bajar texto funcional de 11 px ni usar textos dirigidos al propietario (\"tu retrato\", \"tu portafolio\") en la interfaz pública.",
+      "Don't añadir tecnologías fuera de la lista cerrada de `AGENTS.md` ni proyectos, métricas o testimonios no verificados."
+    ]
+  }
+}
