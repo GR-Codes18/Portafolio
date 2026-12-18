@@ -23,6 +23,7 @@
 - **Node.js:** fijado en `24.x` vía `engines.node` en `package.json` (coincide con Node v24.21.0 local). Vercel soporta 24.x y `engines.node` tiene prioridad sobre el ajuste del panel; el proyecto está desplegado con la versión por defecto, así que el próximo deploy deberá confirmar Node 24 en los logs.
 - **Caché y cabeceras:** `vercel.json` añade caché inmutable (`max-age=31536000, immutable`) a `/assets/*` y `/fonts/*`, y cabeceras `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options` y `Permissions-Policy`. Sin rewrite global a `index.html` porque no hay router de cliente.
 - **Metadatos sociales:** título `Gabriel Romero - Portafolio`, etiquetas Open Graph y Twitter Card con imagen `public/og-portada.png` (1200×630, tarjeta propia con la identidad del sitio). `canonical`, `og:url` y las URLs de imagen apuntan a la URL de producción confirmada: `https://portafolio-phi-snowy-32.vercel.app/`.
+- **Vista previa en mensajería:** WhatsApp recorta la imagen a un cuadrado central; la tarjeta OG se rediseñó en una columna central de 560 px (x 320–880) para que nombre, rol, riel y pie queden completos dentro del recorte 630×630, y también se vea como póster centrado en vistas 1200×630.
 
 ## Completado
 
@@ -46,6 +47,7 @@
 - [x] Crear `vercel.json` con caché de assets/fuentes y cabeceras de seguridad; ignorar `.vercel` en `.gitignore`.
 - [x] Fijar Node `24.x` en `package.json` para alinear Vercel con Node v24.21.0 local.
 - [x] Crear `public/og-portada.png` (1200×630), `public/robots.txt` y metadatos Open Graph/Twitter; título cambiado a `Gabriel Romero - Portafolio`.
+- [x] Rediseñar `public/og-portada.png` con zona segura central para el recorte cuadrado de WhatsApp (verificado con un recorte 630×630 simulado).
 - [x] Ejecutar `npm run build` y `npm run lint` después de la última edición.
 
 ## Verificación (última pasada)
@@ -53,6 +55,7 @@
 - **Build:** `tsc -b && vite build` correcto (CSS ~63,3 kB, JS ~266 kB antes de gzip).
 - **Lint:** `eslint .` sin errores.
 - **Vercel (esta rama):** `vercel.json` y `package.json` validados como JSON; `engines.node = 24.x`; `public/og-portada.png` verificada en 1200×630; `robots.txt` presente en `dist/` tras el build; `canonical`, `og:url`, `og:image` y `twitter:image` absolutos hacia `https://portafolio-phi-snowy-32.vercel.app/` presentes en `dist/index.html`.
+- **Vista previa OG:** `public/og-portada.png` revisada completa y recortada al cuadrado central 630×630; todo el texto queda dentro con márgenes. Producción confirmada con Node 24.x tras configurar la versión en el panel.
 - **First viewport:** `impeccable first-viewport` con todas las comprobaciones en `ok`; tesis del hero al 100 % en 1440×900 y 66 % en 390×844; acción primaria (email) completamente dentro del pliego y con destino real (`mailto:`).
 - **Detector de URL:** 3 hallazgos, todos dispositivos legítimos del mundo (bloom cian de la línea de Mercamax, halo radial de sodio del fondo y retícula de instrumento); el escaneo de `src` + `index.html` devuelve `[]`.
 - **Interacción (CDP):** cero desbordes en 1440×900, 390×844 y 320×700; las tres acciones del hero son enlaces activos (`mailto:` y LinkedIn/GitHub) y solo quedan 2 estados pendientes (foto y enlaces de proyecto); siete placas sin elementos escapados, menú móvil correcto, skip link y foco visibles, movimiento reducido correcto, `consoleErrors: []`.
@@ -63,7 +66,8 @@
 
 - [ ] Commitear y subir `feature/config-vercel`, abrir PR hacia `development` y luego PR de `development` a `main` para que producción reciba la configuración.
 - [ ] Confirmar en los logs del deploy de `main` que Vercel usa Node `24.x` (el primer deploy usó la versión por defecto).
-- [ ] Probar la tarjeta compartiendo el enlace en WhatsApp/LinkedIn (puede requerir refrescar la caché del crawler).
+- [ ] Subir y mergear `feature/og-preview-whatsapp` hacia `development` y luego a `main` para publicar la nueva imagen OG.
+- [ ] Volver a probar la tarjeta en WhatsApp/LinkedIn después del deploy; si sale la imagen anterior, es caché del crawler (probar con `?v=2` o esperar).
 - [ ] Reemplazar `profile.photoUrl` (`null` → ruta de la foto real, por ejemplo `/foto-gabriel.jpg`).
 - [ ] Reemplazar en cada proyecto `repoUrl`, `demoUrl` e `imageUrl` (`null` → URLs/rutas reales) en `src/data/projects.ts`.
 - [ ] Revisar el texto de los siete proyectos con el propietario si cambia el alcance.
@@ -81,13 +85,20 @@
 8. `feat: ensamblar la página con scroll activo y revelados`
 9. `docs: documentar el sistema de diseño y el estado del proyecto`
 
-## Commits propuestos — rama `feature/config-vercel` (pendientes de ejecutar por el propietario)
+## Commits propuestos — rama `feature/config-vercel` (`development` -> `main`, ya aplicado)
 
 1. `chore: configurar despliegue y caché en Vercel`
    - Archivos: `vercel.json`, `package.json`, `.gitignore`
 2. `feat: agregar metadatos sociales e imagen de vista previa`
    - Archivos: `index.html`, `public/og-portada.png`, `public/robots.txt`
 3. `docs: registrar la configuración de despliegue en Vercel`
+   - Archivos: `PROGRESS.md`
+
+## Commits propuestos — rama `feature/og-preview-whatsapp` (pendientes de ejecutar por el propietario)
+
+1. `fix: centrar contenido de la imagen OG dentro del recorte cuadrado`
+   - Archivos: `public/og-portada.png`
+2. `docs: registrar el ajuste de la vista previa OG`
    - Archivos: `PROGRESS.md`
 
 > No se han creado ramas, commits ni pushes desde el agente en esta ronda. Los mensajes anteriores son una propuesta para ejecutar manualmente.
