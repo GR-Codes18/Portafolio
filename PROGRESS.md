@@ -2,10 +2,10 @@
 
 ## Estado actual
 
-- **Fase:** Build completo, revisión final aplicada, sistema de diseño documentado y datos de contacto confirmados.
-- **Rama activa:** `main` (repositorio inicializado sin historial de commits todavía).
+- **Fase:** Build completo, contacto confirmado, desplegado en Vercel y en proceso de configurar metadatos de producción.
+- **Rama activa:** `feature/config-vercel` (parte de `development`; `main` es la rama de producción en Vercel).
 - **Build:** `npm run build` y `npm run lint` pasan sin errores.
-- **Última actualización:** 2026-12-17 (segunda pasada: contacto real y ajuste de 320 px).
+- **Última actualización:** 2026-12-18 (configuración de Vercel, Node 24, metadatos sociales y título).
 
 ## Decisiones tomadas
 
@@ -19,6 +19,10 @@
 - **Honestidad de datos:** correo (`gabo180206@gmail.com`), GitHub y LinkedIn ya están confirmados y se renderizan como enlaces activos. La foto y los enlaces de repositorio/demo de los proyectos siguen como `null` + `TODO` en `src/data/` y la interfaz los muestra como pendientes (borde discontinuo y tag `pendiente`), nunca como enlaces de ejemplo activos.
 - **Sistema de diseño:** documentado en `DESIGN.md` (formato oficial con tokens en frontmatter) y `.impeccable/design.json` (sidecar de tokens, sombras, movimiento y componentes).
 - **Dirección y revisión:** build guiado por código (`buildPath: code`) sin generación de imágenes; capturas de revisión en `.impeccable/review/`.
+- **Despliegue:** Vercel importado desde `GR-Codes18/Portafolio`, producción en `main`, framework Vite, build `npm run build`, salida `dist`, sin variables de entorno. Se usa la URL `*.vercel.app` que da Vercel (sin dominio propio).
+- **Node.js:** fijado en `24.x` vía `engines.node` en `package.json` (coincide con Node v24.21.0 local). Vercel soporta 24.x y `engines.node` tiene prioridad sobre el ajuste del panel; el proyecto está desplegado con la versión por defecto, así que el próximo deploy deberá confirmar Node 24 en los logs.
+- **Caché y cabeceras:** `vercel.json` añade caché inmutable (`max-age=31536000, immutable`) a `/assets/*` y `/fonts/*`, y cabeceras `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options` y `Permissions-Policy`. Sin rewrite global a `index.html` porque no hay router de cliente.
+- **Metadatos sociales:** título `Gabriel Romero - Portafolio`, etiquetas Open Graph y Twitter Card con imagen `public/og-portada.png` (1200×630, tarjeta propia con la identidad del sitio). `canonical`, `og:url` y las URLs de imagen apuntan a la URL de producción confirmada: `https://portafolio-phi-snowy-32.vercel.app/`.
 
 ## Completado
 
@@ -38,12 +42,17 @@
 - [x] Verificar `prefers-reduced-motion` (todo el contenido visible, sin animaciones).
 - [x] Aplicar la ronda de correcciones de la revisión final: estados pendientes honestos, numeración `00 — RETRATO`, copia pública neutral, sombra suave en la papeleta SIVOP y grano fílmico/estrías verticales en el fondo.
 - [x] Escribir `DESIGN.md` y `.impeccable/design.json`.
+- [x] Importar el proyecto en Vercel con framework Vite, salida `dist` y producción en `main`.
+- [x] Crear `vercel.json` con caché de assets/fuentes y cabeceras de seguridad; ignorar `.vercel` en `.gitignore`.
+- [x] Fijar Node `24.x` en `package.json` para alinear Vercel con Node v24.21.0 local.
+- [x] Crear `public/og-portada.png` (1200×630), `public/robots.txt` y metadatos Open Graph/Twitter; título cambiado a `Gabriel Romero - Portafolio`.
 - [x] Ejecutar `npm run build` y `npm run lint` después de la última edición.
 
 ## Verificación (última pasada)
 
 - **Build:** `tsc -b && vite build` correcto (CSS ~63,3 kB, JS ~266 kB antes de gzip).
 - **Lint:** `eslint .` sin errores.
+- **Vercel (esta rama):** `vercel.json` y `package.json` validados como JSON; `engines.node = 24.x`; `public/og-portada.png` verificada en 1200×630; `robots.txt` presente en `dist/` tras el build; `canonical`, `og:url`, `og:image` y `twitter:image` absolutos hacia `https://portafolio-phi-snowy-32.vercel.app/` presentes en `dist/index.html`.
 - **First viewport:** `impeccable first-viewport` con todas las comprobaciones en `ok`; tesis del hero al 100 % en 1440×900 y 66 % en 390×844; acción primaria (email) completamente dentro del pliego y con destino real (`mailto:`).
 - **Detector de URL:** 3 hallazgos, todos dispositivos legítimos del mundo (bloom cian de la línea de Mercamax, halo radial de sodio del fondo y retícula de instrumento); el escaneo de `src` + `index.html` devuelve `[]`.
 - **Interacción (CDP):** cero desbordes en 1440×900, 390×844 y 320×700; las tres acciones del hero son enlaces activos (`mailto:` y LinkedIn/GitHub) y solo quedan 2 estados pendientes (foto y enlaces de proyecto); siete placas sin elementos escapados, menú móvil correcto, skip link y foco visibles, movimiento reducido correcto, `consoleErrors: []`.
@@ -52,14 +61,15 @@
 
 ## Pendiente (próximo paso)
 
+- [ ] Commitear y subir `feature/config-vercel`, abrir PR hacia `development` y luego PR de `development` a `main` para que producción reciba la configuración.
+- [ ] Confirmar en los logs del deploy de `main` que Vercel usa Node `24.x` (el primer deploy usó la versión por defecto).
+- [ ] Probar la tarjeta compartiendo el enlace en WhatsApp/LinkedIn (puede requerir refrescar la caché del crawler).
 - [ ] Reemplazar `profile.photoUrl` (`null` → ruta de la foto real, por ejemplo `/foto-gabriel.jpg`).
 - [ ] Reemplazar en cada proyecto `repoUrl`, `demoUrl` e `imageUrl` (`null` → URLs/rutas reales) en `src/data/projects.ts`.
 - [ ] Revisar el texto de los siete proyectos con el propietario si cambia el alcance.
-- [ ] Inicializar el historial de Git siguiendo el flujo de `AGENTS.md` (commit inicial en `main`, luego `development` y ramas `feature/*`). El `.gitignore` ya excluye `.opencode/` y los artefactos pesados de `.impeccable/`.
 - [ ] Abordar en ramas aparte los cambios de contenido que el propietario quiera quitar, modificar o agregar.
-- [ ] Desplegar en Vercel cuando la foto y los enlaces de proyecto estén confirmados.
 
-## Commits propuestos (atómicos, en español)
+## Commits propuestos — historial inicial (`main`, ya aplicado)
 
 1. `chore: configurar Vite, React, TypeScript y Tailwind CSS`
 2. `feat: agregar tipografías autoalojadas y sistema de estilos`
@@ -71,4 +81,13 @@
 8. `feat: ensamblar la página con scroll activo y revelados`
 9. `docs: documentar el sistema de diseño y el estado del proyecto`
 
-> No se han creado ramas, commits ni pushes desde el agente. Los mensajes anteriores son una propuesta para ejecutar manualmente.
+## Commits propuestos — rama `feature/config-vercel` (pendientes de ejecutar por el propietario)
+
+1. `chore: configurar despliegue y caché en Vercel`
+   - Archivos: `vercel.json`, `package.json`, `.gitignore`
+2. `feat: agregar metadatos sociales e imagen de vista previa`
+   - Archivos: `index.html`, `public/og-portada.png`, `public/robots.txt`
+3. `docs: registrar la configuración de despliegue en Vercel`
+   - Archivos: `PROGRESS.md`
+
+> No se han creado ramas, commits ni pushes desde el agente en esta ronda. Los mensajes anteriores son una propuesta para ejecutar manualmente.
