@@ -148,13 +148,13 @@ Rechazos confirmados: la grilla genérica de tarjetas, el héroe centrado de pla
 **Key Characteristics:**
 - Fondo carbón `#131417` con halo radial de sodio y retícula de instrumento.
 - Filetes y bordes de 1 px; esquinas rectas en todo el sistema salvo marcadores circulares.
-- Líneas de emisión verticales con bloom propio por proyecto y cinta-índice de siete placas.
+- Líneas de emisión verticales con bloom propio por proyecto; el espectro de cinco líneas ocupa todo el ancho de su panel.
 - Placado reglado (placas de retrato, proyecto y esquemas) con etiquetas mono de 11 px.
 - Movimiento contenido: subida de línea, entrada de placa y revelado por scroll; se desactiva con `prefers-reduced-motion`.
 
 ## Colors
 
-Paleta carbón cálida de instrumento: neutros minerales, un amarillo sodio reservado y un azul de dato; los siete matices de emisión viven en los datos de cada proyecto.
+Paleta carbón cálida de instrumento: neutros minerales, un amarillo sodio reservado y un azul de dato; los cinco matices de emisión viven en los datos de cada proyecto.
 
 ### Primary
 - **Amarillo sodio** (`#f2c94c`): acción primaria, línea activa de SIGEP, contador activo, foco visible (`outline: 2px solid #f2c94c`) y selección de texto.
@@ -178,7 +178,7 @@ Paleta carbón cálida de instrumento: neutros minerales, un amarillo sodio rese
 ### Named Rules
 **The Sodium Doublet Rule.** El amarillo sodio pertenece a SIGEP CODAINI, a la acción primaria y a las marcas de estado activo; nunca se usa como fondo extenso ni como decoración genérica.
 
-**The One Spectrum Rule.** Cada proyecto posee un único color de emisión definido en `src/data/projects.ts` (`#f2c94c` SIGEP, `#a78bfa` ERP, `#7fb3d5` CloudOps, `#58c9d6` Mercamax, `#6fd08c` SIVOP, `#f2995c` Vocales, `#ef6b6b` Deserción) y ese color se propaga a su línea, su bloom, su chip activo y su esquema; no se intercambian entre proyectos.
+**The One Spectrum Rule.** Cada proyecto posee un único color de emisión definido en `src/data/projects.ts` (`#f2c94c` SIGEP, `#a78bfa` ERP, `#7fb3d5` CloudOps, `#58c9d6` Mercamax, `#f2995c` Vocales) y ese color se propaga a su línea, su bloom, su chip activo y su esquema; no se intercambian entre proyectos.
 
 **The Hairline Instrument Rule.** La jerarquía se construye con filetes de 1 px, pasos tonales de superficie y etiquetas mono; cualquier bloque nuevo se apoya en bordes rectos y retícula, no en sombras ni radios.
 
@@ -200,7 +200,7 @@ Paleta carbón cálida de instrumento: neutros minerales, un amarillo sodio rese
 
 Página única con secciones apiladas y navbar fijo de 68 px (`scroll-padding-top: 84px`). El contenedor máximo es de 1320 px con relleno lateral de 20 px, 32 px desde 640 px y 40 px desde 1024 px. Rejillas internas de 12 columnas: el hero reparte 7 columnas de texto y 5 de placa de retrato; las filas de herramientas usan 4 columnas de título/nota y 8 de mosaico; el perfil usa filas con índice y texto.
 
-Ritmo vertical: `clamp(4.5rem, 8vw, 7.5rem)` por sección (`section-shell`) y separadores de 1 px entre secciones. El hero ocupa una altura de viewport con la cinta-índice del espectro dentro del primer pliegue en desktop ≥1024 px y la placa de retrato debajo del resumen en móvil. Puntos de ruptura observados: 640, 768, 1024 y reglas de compactación del hero para 1024–1279 px o alturas ≤820 px. Espaciados base: 8, 12, 18 y 28 px; las placas internas usan 16–32 px. En móvil la navegación se resuelve con un menú de pantalla completa que bloquea el scroll del cuerpo.
+Ritmo vertical: `clamp(4.5rem, 8vw, 7.5rem)` por sección (`section-shell`) y separadores de 1 px entre secciones. El hero ocupa una altura de viewport con la placa de retrato dentro del primer pliegue en desktop ≥1024 px y debajo del resumen en móvil; el espectro de proyectos vive solo en la sección de proyectos. Puntos de ruptura observados: 640, 768, 1024 y reglas de compactación del hero para 1024–1279 px o alturas ≤820 px. Espaciados base: 8, 12, 18 y 28 px; las placas internas usan 16–32 px. En móvil la navegación se resuelve con un menú de pantalla completa que bloquea el scroll del cuerpo.
 
 ## Elevation & Depth
 
@@ -210,12 +210,11 @@ No hay sombras duras ni elevación en tarjetas genéricas: la profundidad viene 
 - `0 10px 24px -14px rgba(242, 201, 76, 0.45)` — halos del botón primario en reposo (hover: `0 14px 28px -14px rgba(242, 201, 76, 0.55)`).
 - `0 12px 30px -22px rgba(0, 0, 0, 0.9)` — cabecera fija al hacer scroll.
 - `14px 22px 44px -24px rgba(0, 0, 0, 0.85)` — placa de retrato.
-- `10px 16px 34px -24px rgba(0, 0, 0, 0.9)` — placa de proyecto y papeleta SIVOP.
-- `inset 0 0 0 2.5px #101215` — anillo interior de selección en controles tipo radio.
+- `10px 16px 34px -24px rgba(0, 0, 0, 0.9)` — placa de proyecto.
 
 ## Shapes
 
-Geometría recta de instrumento: radio 0 en botones, placas, chips, tiles y paneles; el único círculo (`50%`) aparece en marcadores de punto, radios de esquema y retículas. Los bordes son de 1 px en `line` o `line-strong`; el estado pendiente usa borde discontinuo (`dashed`) en el color de la acción. Los cortes de esquina de la placa de retrato son marcas en L de 1 px. Los esquemas internos se construyen con líneas, barras, pastillas rectangulares y retículas, nunca con capturas falsas.
+Geometría recta de instrumento: radio 0 en botones, placas, chips, tiles y paneles; el único círculo (`50%`) aparece en marcadores de punto y retículas de esquema. Los bordes son de 1 px en `line` o `line-strong`; el estado pendiente usa borde discontinuo (`dashed`) en el color de la acción. Los cortes de esquina de la placa de retrato son marcas en L de 1 px. Los esquemas internos se construyen con líneas, barras, pastillas rectangulares y retículas, nunca con capturas falsas.
 
 ## Components
 
@@ -223,17 +222,17 @@ Geometría recta de instrumento: radio 0 en botones, placas, chips, tiles y pane
 
 **Navbar.** Cabecera fija de 68 px con fondo `rgba(19, 20, 23, 0.82)` y desenfoque (al hacer scroll: `rgba(16, 17, 20, 0.94)` y sombra), borde inferior de 1 px; monograma `GAR` con barra de emisión, enlaces mono de 11 px (altura mínima 44 px) con subrayado activo amarillo, CTA de email compacto (42 px) desde 640 px, hairline de progreso de scroll en el borde inferior y botón de menú de 44×44 px en móvil. El menú móvil es una capa de pantalla completa `menu-in` con índices `01–05`, bloqueo de scroll y cierre con Escape.
 
-**Hero.** Nombre en display como primer texto, rol azul con marca de línea, resumen de 53 ch y las tres acciones en orden Email (primario activo), GitHub y LinkedIn (outline activos). A la derecha, placa de retrato 4:5 (máx. 360 px) con cabecera `PLACA 00 - RETRATO` y ubicación, retícula de instrumento, monograma `GAR`, estado `FOTO PENDIENTE` cuando `photoUrl` es `null` y pie `00 — RETRATO`. Debajo, cinta-índice del espectro con siete placas; en móvil se desplaza con snap horizontal.
+**Hero.** Nombre en display como primer texto (sin punto final), rol azul con marca de línea, resumen de 53 ch y dos acciones: WhatsApp (primario activo) y LinkedIn (outline activo); el CTA de email vive en el navbar y GitHub abre la sección de proyectos. A la derecha, placa de retrato 4:5 (máx. 360 px) con cabecera `PLACA 00 - RETRATO` y ubicación, retícula de instrumento, monograma `GAR`, estado `FOTO PENDIENTE` cuando `photoUrl` es `null` y pie `00 — RETRATO`. No hay cinta de índice debajo del hero: el espectro se muestra una sola vez, en la sección de proyectos.
 
-**Spectrum rail.** Gráfica interactiva de siete líneas sobre línea base con índices `01–07`, alturas y colores por proyecto; la línea activa ilumina su nombre en amarillo y actualiza `aria-pressed`. Cada línea tiene un bloom vertical de su color. La misma paleta se ecoa en la cinta del hero y en el campo espectral de contacto.
+**Spectrum rail.** Gráfica interactiva de cinco líneas sobre línea base con índices `01–05`, alturas y colores por proyecto; la línea activa ilumina su nombre en amarillo y actualiza `aria-pressed`. Cada línea tiene un bloom vertical de su color. Las columnas se calculan con `--project-count` y reparten todo el ancho del panel en escritorio y móvil (sin scroll horizontal); en pantallas pequeñas el nombre ajusta su tamaño con `clamp(11px, 3.6vw, 14px)`. La misma paleta se ecoa en las líneas verticales de la placa de retrato y en el campo espectral de contacto.
 
-**Project plate.** Placa reglada con borde de 1 px, línea superior en el color del proyecto y cabecera `PLACA NN / 07`, badge de categoría, `LÍNEA NN`, nombre, descripción, viñetas con marca cuadrada, chips de stack, enlaces de repositorio/demo (estado `URL pendiente` si son `null`), esquema técnico referencial a la derecha (`ESQUEMA · …`, `PLACA NN`) y navegación anterior/siguiente con envoltura circular. Reinicia la animación `plate-in` al cambiar de proyecto.
+**Project plate.** Placa reglada con borde de 1 px, línea superior en el color del proyecto y cabecera `PLACA NN / 05`, badge de categoría, `LÍNEA NN`, nombre, descripción, viñetas con marca cuadrada, chips de stack, enlaces de repositorio/demo (estado `URL pendiente` si son `null`), esquema técnico referencial a la derecha (`ESQUEMA · …`, `PLACA NN`) y navegación anterior/siguiente con envoltura circular. Sobre la sección, la acción outline `Ver GitHub` abre el perfil; reinicia la animación `plate-in` al cambiar de proyecto.
 
-**Tech tile.** Mosaico de 35 herramientas en cinco grupos (Backend 08, Frontend y pruebas 09, Datos e IA 08, Bases de datos, cloud y móvil 08, Flujo de trabajo con IA 02). Cada grupo muestra título y contador `NN piezas` en la misma línea y una nota breve; cada tile (mín. 112 px) lleva icono SVG local de 28 px en un recuadro de 46 px (`#1e2126`, borde `#3c414a`) y nombre en Barlow; hover con desplazamiento de 2 px del icono.
+**Tech tile.** Mosaico de 27 herramientas en cuatro grupos (Backend 08, Frontend y pruebas 09, Bases de datos, cloud y móvil 08, Flujo de trabajo con IA 02). Cada grupo muestra título y contador `NN piezas` en la misma línea y una nota breve; cada tile (mín. 112 px) lleva icono SVG local de 28 px en un recuadro de 46 px (`#1e2126`, borde `#3c414a`) y nombre en Barlow; hover con desplazamiento de 2 px del icono.
 
 **Focus rows.** Tres filas de perfil con índice mono amarillo `01–03`, título en Barlow Condensed y un párrafo; separadas por filetes de 1 px.
 
-**Contact & Footer.** Cierre a dos columnas con titular en amarillo, lede y las mismas tres acciones; campo de líneas espectrales tenues al fondo (velado con máscara en móvil). Footer sobre `#101114` con monograma, nota de stack, navegación repetida y botón de volver arriba.
+**Contact & Footer.** Cierre a dos columnas con titular en amarillo, lede y cuatro acciones: Escribir por email (primario), Escribir por WhatsApp, Ver GitHub y Ver LinkedIn (outline); el icono de WhatsApp es SVG inline en `currentColor`, sin verde de marca. Campo de líneas espectrales tenues al fondo (velado con máscara en móvil). Footer sobre `#101114` con monograma, nota de stack, navegación repetida y botón de volver arriba.
 
 ## Do's and Don'ts
 

@@ -34,8 +34,7 @@
       { "name": "primary-halo-hover", "value": "0 14px 28px -14px rgba(242, 201, 76, 0.55)", "purpose": "Botón primario en hover." },
       { "name": "header-scrolled", "value": "0 12px 30px -22px rgba(0, 0, 0, 0.9)", "purpose": "Cabecera fija al hacer scroll." },
       { "name": "photo-plate", "value": "14px 22px 44px -24px rgba(0, 0, 0, 0.85)", "purpose": "Placa de retrato del hero." },
-      { "name": "plate", "value": "10px 16px 34px -24px rgba(0, 0, 0, 0.9)", "purpose": "Placa de proyecto y papeleta SIVOP." },
-      { "name": "radio-inset", "value": "inset 0 0 0 2.5px #101215", "purpose": "Anillo interior de selección en controles tipo radio." }
+      { "name": "plate", "value": "10px 16px 34px -24px rgba(0, 0, 0, 0.9)", "purpose": "Placa de proyecto." }
     ],
     "motion": [
       { "name": "ease-out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Entradas de hero, líneas, placas, menú y hover de iconos." },
@@ -68,7 +67,7 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Acción principal (correo) cuando el enlace está configurado; recta, amarillo sodio.",
+      "description": "Acción principal (WhatsApp en el hero, correo en contacto) cuando el enlace está configurado; recta, amarillo sodio.",
       "html": "<a class=\"ds-btn-primary\" href=\"mailto:hola@ejemplo.com\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"0\"></rect><path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\"></path></svg><span>Escribir por email</span></a>",
       "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 20px; border: 1px solid #f2c94c; background-color: #f2c94c; color: #16171a; font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 15px; font-weight: 600; line-height: 1.2; letter-spacing: 0.01em; text-decoration: none; white-space: nowrap; box-sizing: border-box; box-shadow: 0 10px 24px -14px rgba(242, 201, 76, 0.45); transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease; } .ds-btn-primary:hover { background-color: #f7d569; border-color: #f7d569; transform: translateY(-2px); box-shadow: 0 14px 28px -14px rgba(242, 201, 76, 0.55); } .ds-btn-primary:active { transform: translateY(0); } .ds-btn-primary:focus-visible { outline: 2px solid #f2c94c; outline-offset: 3px; }"
     },
@@ -76,7 +75,7 @@
       "name": "Outline Button",
       "kind": "button",
       "refersTo": "button-outline",
-      "description": "Acción secundaria activa (GitHub, LinkedIn configurado).",
+      "description": "Acción secundaria activa (WhatsApp, GitHub y LinkedIn configurados).",
       "html": "<a class=\"ds-btn-outline\" href=\"https://github.com/GR-Codes18\" target=\"_blank\" rel=\"noopener noreferrer\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z\"></path></svg><span>Ver GitHub</span><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg></a>",
       "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 20px; border: 1px solid #4a4f59; background-color: rgba(255, 255, 255, 0.015); color: #d9d3c6; font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 15px; font-weight: 600; line-height: 1.2; letter-spacing: 0.01em; text-decoration: none; white-space: nowrap; box-sizing: border-box; transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-outline:hover { background-color: rgba(255, 255, 255, 0.055); border-color: #d9d3c6; transform: translateY(-2px); } .ds-btn-outline:active { transform: translateY(0); } .ds-btn-outline:focus-visible { outline: 2px solid #f2c94c; outline-offset: 3px; }"
     },
@@ -84,7 +83,7 @@
       "name": "Pending Contact Action",
       "kind": "button",
       "refersTo": "button-primary-pending",
-      "description": "Estado honesto para email/LinkedIn sin configurar: no interactivo, borde discontinuo y tag mono.",
+      "description": "Estado honesto para una acción de contacto sin configurar: no interactivo, borde discontinuo y tag mono.",
       "html": "<span class=\"ds-btn-pending\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"0\"></rect><path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\"></path></svg><span>Escribir por email</span><span class=\"ds-btn-pending-tag\">pendiente</span></span>",
       "css": ".ds-btn-pending { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 16px; border: 1px dashed rgba(242, 201, 76, 0.5); background-color: rgba(242, 201, 76, 0.08); color: #f8dd8a; font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 15px; font-weight: 600; line-height: 1.2; box-sizing: border-box; cursor: default; } .ds-btn-pending-tag { display: inline-flex; align-items: center; gap: 5px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; font-weight: 500; line-height: 1; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; } .ds-btn-pending-tag::before { content: ''; width: 5px; height: 5px; background: currentColor; opacity: 0.75; }"
     },
@@ -115,7 +114,7 @@
       "name": "Project Plate",
       "kind": "card",
       "description": "Placa reglada del proyecto activo: borde de 1 px, línea superior del color del proyecto y cabecera mono.",
-      "html": "<article class=\"ds-plate\" style=\"--ds-line: #f2c94c;\"><header class=\"ds-plate-head\"><span>PLACA 01 / 07</span><span class=\"ds-plate-badge\">Caso estrella</span><span class=\"ds-plate-line\">LÍNEA 01</span></header><div class=\"ds-plate-body\"><p class=\"ds-plate-tagline\">Gestión de practicantes con IA explicable</p><h3 class=\"ds-plate-name\">SIGEP CODAINI</h3><p class=\"ds-plate-desc\">Plataforma web de gestión de practicantes con arquitectura en capas, flujo Kanban y evaluación de CVs asistida por IA explicable.</p></div></article>",
+      "html": "<article class=\"ds-plate\" style=\"--ds-line: #f2c94c;\"><header class=\"ds-plate-head\"><span>PLACA 01 / 05</span><span class=\"ds-plate-badge\">Caso estrella</span><span class=\"ds-plate-line\">LÍNEA 01</span></header><div class=\"ds-plate-body\"><p class=\"ds-plate-tagline\">Gestión de practicantes con IA explicable</p><h3 class=\"ds-plate-name\">SIGEP CODAINI</h3><p class=\"ds-plate-desc\">Plataforma web de gestión de practicantes con arquitectura en capas, flujo Kanban y evaluación de CVs asistida por IA explicable.</p></div></article>",
       "css": ".ds-plate { position: relative; overflow: hidden; border: 1px solid #343840; background: linear-gradient(160deg, #1c1f24 0%, #16181c 58%, #15171a 100%); box-shadow: 10px 16px 34px -24px rgba(0, 0, 0, 0.9); box-sizing: border-box; } .ds-plate::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, var(--ds-line), transparent 62%); } .ds-plate-head { display: flex; align-items: center; gap: 12px; padding: 14px 24px; border-bottom: 1px solid #343840; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #8f939b; } .ds-plate-badge { padding: 5px 9px; background: color-mix(in srgb, var(--ds-line) 14%, transparent); border: 1px solid color-mix(in srgb, var(--ds-line) 45%, transparent); color: var(--ds-line); } .ds-plate-line { margin-left: auto; color: var(--ds-line); } .ds-plate-body { padding: 26px 24px 30px; } .ds-plate-tagline { margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.11em; text-transform: uppercase; color: var(--ds-line); } .ds-plate-name { margin: 12px 0 0; font-family: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif; font-size: 2.4rem; font-weight: 700; line-height: 0.9; letter-spacing: -0.005em; text-transform: uppercase; color: #d9d3c6; } .ds-plate-desc { margin: 16px 0 0; max-width: 58ch; font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 16px; line-height: 1.55; color: #c7c2b7; }"
     },
     {
@@ -146,13 +145,13 @@
     "keyCharacteristics": [
       "Fondo carbón `#131417` con halo radial de sodio y retícula de instrumento.",
       "Filetes y bordes de 1 px; esquinas rectas en todo el sistema salvo marcadores circulares.",
-      "Líneas de emisión verticales con bloom propio por proyecto y cinta-índice de siete placas.",
+      "Líneas de emisión verticales con bloom propio por proyecto; el espectro de cinco líneas ocupa todo el ancho de su panel.",
       "Placado reglado (placas de retrato, proyecto y esquemas) con etiquetas mono de 11 px.",
       "Movimiento contenido: subida de línea, entrada de placa y revelado por scroll; se desactiva con `prefers-reduced-motion`."
     ],
     "rules": [
       { "name": "The Sodium Doublet Rule", "body": "El amarillo sodio pertenece a SIGEP CODAINI, a la acción primaria y a las marcas de estado activo; nunca se usa como fondo extenso ni como decoración genérica.", "section": "colors" },
-      { "name": "The One Spectrum Rule", "body": "Cada proyecto posee un único color de emisión definido en `src/data/projects.ts` (`#f2c94c` SIGEP, `#a78bfa` ERP, `#7fb3d5` CloudOps, `#58c9d6` Mercamax, `#6fd08c` SIVOP, `#f2995c` Vocales, `#ef6b6b` Deserción) y ese color se propaga a su línea, su bloom, su chip activo y su esquema; no se intercambian entre proyectos.", "section": "colors" },
+      { "name": "The One Spectrum Rule", "body": "Cada proyecto posee un único color de emisión definido en `src/data/projects.ts` (`#f2c94c` SIGEP, `#a78bfa` ERP, `#7fb3d5` CloudOps, `#58c9d6` Mercamax, `#f2995c` Vocales) y ese color se propaga a su línea, su bloom, su chip activo y su esquema; no se intercambian entre proyectos.", "section": "colors" },
       { "name": "The Hairline Instrument Rule", "body": "La jerarquía se construye con filetes de 1 px, pasos tonales de superficie y etiquetas mono; cualquier bloque nuevo se apoya en bordes rectos y retícula, no en sombras ni radios.", "section": "colors" }
     ],
     "dos": [

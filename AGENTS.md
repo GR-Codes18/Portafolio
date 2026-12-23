@@ -17,16 +17,14 @@ Este archivo define el contexto, la arquitectura, las reglas de código y el flu
 * **Frontend:** React, TypeScript, Vite, Tailwind CSS, HTML5/CSS3.
 * **Bases de datos:** MySQL, PostgreSQL, Supabase.
 * **Cloud & DevOps:** Git, GitHub, Vercel, Railway.
-* **Data / ML / Otros:** Python (NumPy, Pandas, Matplotlib, Scikit-learn), TensorFlow.js, MediaPipe Hands, Android Studio (Java).
+* **Visión y móvil:** TensorFlow.js, MediaPipe Hands, Android Studio (Java).
 
 ### Proyectos reales a incluir (no usar Lorem Ipsum ni proyectos ficticios)
 1. **SIGEP CODAINI:** Plataforma web de gestión de practicantes con arquitectura en capas, flujo Kanban y evaluación de CVs asistida por IA explicable (React, TypeScript, pruebas unitarias con Vitest).
 2. **ERP Enterprise Cloud:** Frontend empresarial con catálogos de mantenimiento, usuarios/roles, inventario y compras (React, TypeScript, Vite, MSW, Zod).
 3. **CloudOps:** Aplicación de planificación de arquitectura y estimación de costos en AWS (React, TypeScript, Vercel).
 4. **Mercamax:** Aplicación web de ingesta, limpieza y visualización de datos CSV (React, TypeScript, Vite, PapaParse).
-5. **SIVOP 2026:** Plataforma de elección digital (React, Java Spring Boot, PostgreSQL en Railway).
-6. **Reconocimiento de Vocales en Lengua de Señas:** App web en tiempo real en el navegador (React, TypeScript, TensorFlow.js, MediaPipe Hands).
-7. **Predicción de Deserción Escolar:** Dashboard de Machine Learning supervisado (Python, Flask, React, TypeScript).
+5. **Reconocimiento de Vocales en Lengua de Señas:** App web en tiempo real en el navegador (React, TypeScript, TensorFlow.js, MediaPipe Hands).
 
 *(Nota: Para enlaces de GitHub, demo en vivo, correo o LinkedIn que no estén confirmados en este archivo, usa constantes claramente marcadas en `src/data/profile.ts` con `TODO:` para que el usuario las reemplace manualmente).*
 

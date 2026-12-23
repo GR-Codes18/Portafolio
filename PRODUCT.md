@@ -24,7 +24,7 @@ Portafolio personal de Gabriel Andre Romero Rosales (Lima, Perú), estudiante de
 
 ## Positioning
 
-Un portafolio de candidato junior que muestra **profundidad full-stack real en siete proyectos propios** —backend en Laravel, Spring Boot y Node/Express, frontend en React + TypeScript, y trabajo de ML/visión por computadora en el navegador— en lugar de ejercicios de curso o clones de tutorial. El diferenciador verificable es la combinación de arquitectura en capas, pruebas unitarias y evaluación de CVs con IA explicable en SIGEP CODAINI, junto con visión por computadora en tiempo real (TensorFlow.js + MediaPipe) y un dashboard de predicción de deserción escolar.
+Un portafolio de candidato junior que muestra **profundidad full-stack real en cinco proyectos propios** —backend en Laravel, Spring Boot y Node/Express, frontend en React + TypeScript, y visión por computadora en el navegador— en lugar de ejercicios de curso o clones de tutorial. El diferenciador verificable es la combinación de arquitectura en capas, pruebas unitarias y evaluación de CVs con IA explicable en SIGEP CODAINI, junto con reconocimiento de vocales en lengua de señas en tiempo real con TensorFlow.js + MediaPipe.
 
 ## Operating Context
 
@@ -38,17 +38,15 @@ Un portafolio de candidato junior que muestra **profundidad full-stack real en s
 
 - Sitio de una sola página con secciones Hero, About (Sobre mí), Skills, Projects, Contact y Footer (estructura definida en `AGENTS.md`).
 - Tema oscuro limpio y profesional, mobile-first, con buen contraste.
-- Siete proyectos reales y fijos, sin Lorem Ipsum ni proyectos ficticios:
+- Cinco proyectos reales y fijos, sin Lorem Ipsum ni proyectos ficticios:
   1. SIGEP CODAINI — gestión de practicantes, arquitectura en capas, flujo Kanban, evaluación de CVs con IA explicable (React, TypeScript, Vitest).
   2. ERP Enterprise Cloud — frontend empresarial: catálogos de mantenimiento, usuarios/roles, inventario y compras (React, TypeScript, Vite, MSW, Zod).
   3. CloudOps — planificación de arquitectura y estimación de costos en AWS (React, TypeScript, Vercel).
   4. Mercamax — ingesta, limpieza y visualización de datos CSV (React, TypeScript, Vite, PapaParse).
-  5. SIVOP 2026 — plataforma de elección digital (React, Java Spring Boot, PostgreSQL en Railway).
-  6. Reconocimiento de Vocales en Lengua de Señas — app web en tiempo real en el navegador (React, TypeScript, TensorFlow.js, MediaPipe Hands).
-  7. Predicción de Deserción Escolar — dashboard de ML supervisado (Python, Flask, React, TypeScript).
-- Stack declarable limitado a: PHP/Laravel, Java/Spring Boot, Node.js (Express, Prisma, Zod), React, TypeScript, Vite, Tailwind CSS, HTML5/CSS3, MySQL, PostgreSQL, Supabase, Git, GitHub, Vercel, Railway, Python (NumPy, Pandas, Matplotlib, Scikit-learn), TensorFlow.js, MediaPipe Hands, Android Studio (Java), C# (WPF). No se añaden tecnologías fuera de esta lista.
+  5. Reconocimiento de Vocales en Lengua de Señas — app web en tiempo real en el navegador (React, TypeScript, TensorFlow.js, MediaPipe Hands).
+- Stack declarable limitado a: PHP/Laravel, Java/Spring Boot, Node.js (Express, Prisma, Zod), React, TypeScript, Vite, Tailwind CSS, HTML5/CSS3, MySQL, PostgreSQL, Supabase, Git, GitHub, Vercel, Railway, TensorFlow.js, MediaPipe Hands, Android Studio (Java), C# (WPF). No se añaden tecnologías fuera de esta lista.
 - Los enlaces de contacto y las URLs de repos/demos aún no están confirmados: van como constantes marcadas `TODO:` en `src/data/profile.ts` y `src/data/projects.ts`.
-- Sin autenticación, sin base de datos, sin formulario con backend: el contacto se resuelve con `mailto:` y enlaces externos.
+- Sin autenticación, sin base de datos, sin formulario con backend: el contacto se resuelve con `mailto:`, WhatsApp y enlaces externos.
 - Separación obligatoria de responsabilidades: `components/ui`, `components/sections`, `data`, `types`, `hooks`.
 
 ## Brand Commitments
