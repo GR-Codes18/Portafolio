@@ -10,12 +10,12 @@ export interface NavItem {
 }
 
 export interface ContactAction {
-  id: 'email' | 'github' | 'linkedin';
+  id: 'email' | 'whatsapp' | 'github' | 'linkedin';
   label: string;
   /** `null` mientras el enlace no esté confirmado; la interfaz lo muestra como pendiente. */
   href: string | null;
   kind: 'primary' | 'outline';
-  icon: 'mail' | 'github' | 'linkedin';
+  icon: 'mail' | 'whatsapp' | 'github' | 'linkedin';
 }
 
 export interface Profile {
@@ -27,18 +27,13 @@ export interface Profile {
   photoUrl: string | null;
   photoAlt: string;
   email: string | null;
+  /** Número en formato internacional, solo dígitos (ej. `51987654321`). */
+  whatsapp: string | null;
   githubUrl: string;
   linkedinUrl: string | null;
 }
 
-export type SchematicKind =
-  | 'sigep'
-  | 'erp'
-  | 'cloudops'
-  | 'mercamax'
-  | 'sivop'
-  | 'vocales'
-  | 'desercion';
+export type SchematicKind = 'sigep' | 'erp' | 'cloudops' | 'mercamax' | 'vocales';
 
 export interface Project {
   id: string;

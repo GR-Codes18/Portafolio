@@ -1,6 +1,6 @@
 import { ArrowUpRight, Mail } from 'lucide-react';
 import type { ContactAction } from '../../types/portfolio';
-import { GitHubIcon, LinkedInIcon } from './BrandIcons';
+import { GitHubIcon, LinkedInIcon, WhatsAppIcon } from './BrandIcons';
 
 interface ContactActionsProps {
   actions: ContactAction[];
@@ -9,6 +9,7 @@ interface ContactActionsProps {
 
 function ActionIcon({ icon }: { icon: ContactAction['icon'] }) {
   if (icon === 'mail') return <Mail className="size-[18px] shrink-0" aria-hidden="true" />;
+  if (icon === 'whatsapp') return <WhatsAppIcon className="size-[18px] shrink-0" />;
   if (icon === 'github') return <GitHubIcon className="size-[18px] shrink-0" />;
   return <LinkedInIcon className="size-[18px] shrink-0" />;
 }
@@ -29,7 +30,7 @@ export function ContactActions({ actions, className = '' }: ContactActionsProps)
             </li>
           );
         }
-        const external = action.id !== 'email';
+        const external = /^https?:\/\//.test(action.href);
         return (
           <li key={action.id}>
             <a

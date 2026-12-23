@@ -1,5 +1,7 @@
 import { ArrowLeft, ArrowRight, ExternalLink, GitBranch } from 'lucide-react';
+import { projectActions } from '../../data/profile';
 import type { CSSVariables, Project } from '../../types/portfolio';
+import { ContactActions } from '../ui/ContactActions';
 import { ProjectSchematic } from '../ui/ProjectSchematic';
 import { Reveal } from '../ui/Reveal';
 import { SectionIntro } from '../ui/SectionIntro';
@@ -32,13 +34,16 @@ export function Projects({ projects, activeId, onSelect }: ProjectsProps) {
           <SectionIntro
             title={
               <>
-                Siete sistemas,
+                Cinco sistemas,
                 <br />
-                <span className="text-yellow">siete líneas.</span>
+                <span className="text-yellow">cinco líneas.</span>
               </>
             }
             description="Cada proyecto ocupa una línea del espectro. La línea doble es SIGEP CODAINI, el caso estrella; selecciona cualquier otra para abrir su placa."
           />
+          <div className="mt-6 flex lg:justify-end">
+            <ContactActions actions={projectActions} />
+          </div>
         </Reveal>
 
         <Reveal className="mt-12" delay={80}>

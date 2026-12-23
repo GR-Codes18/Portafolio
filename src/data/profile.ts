@@ -10,9 +10,19 @@ export const profile: Profile = {
   photoUrl: null,
   photoAlt: 'Retrato de Gabriel Andre Romero Rosales',
   email: 'gabo180206@gmail.com',
+  whatsapp: '51959228117',
   githubUrl: 'https://github.com/GR-Codes18',
   linkedinUrl: 'https://www.linkedin.com/in/gabriel-romero-rosales-829573378/',
 };
+
+const whatsappMessage = 'Hola Gabriel, te escribo desde tu portafolio web.';
+
+function buildWhatsappHref(number: string | null): string | null {
+  if (!number) return null;
+  return `https://wa.me/${number}?text=${encodeURIComponent(whatsappMessage)}`;
+}
+
+const whatsappHref = buildWhatsappHref(profile.whatsapp);
 
 export const navItems: NavItem[] = [
   { id: 'portada', label: 'Portada' },
@@ -22,30 +32,51 @@ export const navItems: NavItem[] = [
   { id: 'contacto', label: 'Contacto' },
 ];
 
+export const emailAction: ContactAction = {
+  id: 'email',
+  label: 'Escribir por email',
+  href: profile.email
+    ? `mailto:${profile.email}?subject=Contacto%20desde%20el%20portafolio%20web`
+    : null,
+  kind: 'primary',
+  icon: 'mail',
+};
+
+const githubAction: ContactAction = {
+  id: 'github',
+  label: 'Ver GitHub',
+  href: profile.githubUrl,
+  kind: 'outline',
+  icon: 'github',
+};
+
+const linkedinAction: ContactAction = {
+  id: 'linkedin',
+  label: 'Ver LinkedIn',
+  href: profile.linkedinUrl,
+  kind: 'outline',
+  icon: 'linkedin',
+};
+
+function whatsappAction(kind: ContactAction['kind']): ContactAction {
+  return {
+    id: 'whatsapp',
+    label: 'Escribir por WhatsApp',
+    href: whatsappHref,
+    kind,
+    icon: 'whatsapp',
+  };
+}
+
+export const heroActions: ContactAction[] = [whatsappAction('primary'), linkedinAction];
+
+export const projectActions: ContactAction[] = [githubAction];
+
 export const contactActions: ContactAction[] = [
-  {
-    id: 'email',
-    label: 'Escribir por email',
-    href: profile.email
-      ? `mailto:${profile.email}?subject=Contacto%20desde%20el%20portafolio%20web`
-      : null,
-    kind: 'primary',
-    icon: 'mail',
-  },
-  {
-    id: 'github',
-    label: 'Ver GitHub',
-    href: profile.githubUrl,
-    kind: 'outline',
-    icon: 'github',
-  },
-  {
-    id: 'linkedin',
-    label: 'Ver LinkedIn',
-    href: profile.linkedinUrl,
-    kind: 'outline',
-    icon: 'linkedin',
-  },
+  emailAction,
+  whatsappAction('outline'),
+  githubAction,
+  linkedinAction,
 ];
 
 export const focusItems: FocusItem[] = [
@@ -65,6 +96,6 @@ export const focusItems: FocusItem[] = [
     index: '03',
     title: 'IA con criterio',
     description:
-      'Integro inteligencia artificial cuando aporta valor real: evaluación de CVs explicable, reconocimiento de señas en el navegador y predicción de deserción escolar con aprendizaje supervisado.',
+      'Integro inteligencia artificial cuando aporta valor real: evaluación de CVs explicable en SIGEP CODAINI y reconocimiento de vocales en lengua de señas en el navegador.',
   },
 ];

@@ -32,8 +32,8 @@ export function Contact() {
               <span className="text-yellow">algo juntos?</span>
             </h2>
             <p className="section-lede lg:col-span-4 lg:col-start-9 lg:mb-1">
-              Para propuestas, oportunidades o consultas técnicas, puedes usar el correo o
-              revisar mi código y mi perfil profesional.
+              Para propuestas, oportunidades o consultas técnicas, puedes escribirme por correo
+              o por WhatsApp, o revisar mi código y mi perfil profesional.
             </p>
           </div>
           <ContactActions actions={contactActions} className="mt-10" />

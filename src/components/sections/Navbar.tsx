@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
-import { contactActions, navItems } from '../../data/profile';
+import { emailAction, navItems } from '../../data/profile';
 import type { SectionId } from '../../types/portfolio';
 import { LogoMark } from '../ui/LogoMark';
 
@@ -12,7 +12,6 @@ interface NavbarProps {
 
 export function Navbar({ activeSection, progress, isScrolled }: NavbarProps) {
   const [open, setOpen] = useState(false);
-  const emailAction = contactActions[0];
 
   useEffect(() => {
     if (!open) return;

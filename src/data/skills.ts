@@ -33,21 +33,6 @@ export const techGroups: TechGroup[] = [
     ],
   },
   {
-    id: 'data',
-    label: 'Datos e IA',
-    note: 'Análisis, modelos predictivos y visión por computadora.',
-    items: [
-      { name: 'Python', icon: '/tech/python.svg' },
-      { name: 'NumPy', icon: '/tech/numpy.svg' },
-      { name: 'Pandas', icon: '/tech/pandas.svg' },
-      { name: 'Matplotlib', icon: '/tech/matplotlib.svg' },
-      { name: 'Scikit-learn', icon: '/tech/scikitlearn.svg' },
-      { name: 'TensorFlow.js', icon: '/tech/tensorflow.svg' },
-      { name: 'MediaPipe Hands', icon: '/tech/mediapipe.svg' },
-      { name: 'Flask', icon: '/tech/flask.svg' },
-    ],
-  },
-  {
     id: 'infra',
     label: 'Bases de datos, cloud y móvil',
     note: 'Persistencia, control de versiones, despliegue y desarrollo Android.',

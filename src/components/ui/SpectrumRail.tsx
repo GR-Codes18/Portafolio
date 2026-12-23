@@ -23,7 +23,10 @@ export function SpectrumRail({ projects, activeId, onSelect }: SpectrumRailProps
       >
         <div className="spectrum-grid" aria-hidden="true" />
         <div className="spectrum-axis" aria-hidden="true" />
-        <div className="spectrum-cols">
+        <div
+          className="spectrum-cols"
+          style={{ '--project-count': projects.length } as CSSVariables}
+        >
           {projects.map((project, i) => {
             const isActive = project.id === activeId;
             const height = `${Math.round(project.spectrumLevel * 100)}%`;
