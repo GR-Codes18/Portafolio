@@ -208,49 +208,6 @@ function MercamaxSchematic() {
   );
 }
 
-function SivopSchematic() {
-  const options = ['Opción A', 'Opción B', 'Opción C'];
-  const steps = ['Identificación', 'Selección', 'Confirmación'];
-
-  return (
-    <div className="sch-sivop">
-      <div className="sch-ballot">
-        <div className="sch-ballot-head">
-          <span>Papeleta digital</span>
-          <span>SIVOP 2026</span>
-        </div>
-        {options.map((option, i) => (
-          <div key={option} className={`sch-option${i === 1 ? ' is-selected' : ''}`}>
-            <i className="sch-radio" />
-            <span>{option}</span>
-            <small>{String(i + 1).padStart(2, '0')}</small>
-          </div>
-        ))}
-        <div className="sch-ballot-foot">
-          <span>Vista esquemática</span>
-          <i />
-        </div>
-      </div>
-      <div className="sch-col">
-        <p className="sch-label">Flujo de elección</p>
-        <ol className="sch-flow">
-          {steps.map((step, i) => (
-            <li key={step}>
-              <span>0{i + 1}</span>
-              <strong>{step}</strong>
-            </li>
-          ))}
-        </ol>
-        <div className="sch-tags">
-          <span>React</span>
-          <span>Spring Boot</span>
-          <span>PostgreSQL</span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 const HAND_LANDMARKS: Array<[number, number]> = [
   [100, 188],
   [76, 158],
@@ -359,68 +316,12 @@ function VocalesSchematic() {
   );
 }
 
-function DesercionSchematic() {
-  const pipeline = ['Dataset', 'Entrenamiento', 'Predicción', 'Dashboard'];
-  const bars = [38, 64, 52, 78, 46, 70, 58];
-
-  return (
-    <div className="sch-desercion">
-      <div className="sch-col">
-        <p className="sch-label">Pipeline supervisado</p>
-        <ol className="sch-pipeline">
-          {pipeline.map((stage, i) => (
-            <li key={stage}>
-              <span>0{i + 1}</span>
-              <strong>{stage}</strong>
-            </li>
-          ))}
-        </ol>
-        <div className="sch-tags">
-          <span>Python</span>
-          <span>Flask</span>
-          <span>React</span>
-        </div>
-      </div>
-      <div className="sch-col sch-col-wide">
-        <p className="sch-label">Dashboard de predicción</p>
-        <div className="sch-dashboard">
-          <div className="sch-dash-head">
-            <span>Distribución de riesgo</span>
-            <i />
-          </div>
-          <div className="sch-bars sch-bars-lg">
-            {bars.map((bar, i) => (
-              <i
-                key={i}
-                style={{ height: `${bar}%` }}
-                className={i === 3 ? 'is-accent' : ''}
-              />
-            ))}
-          </div>
-          <div className="sch-dash-legend">
-            <span>
-              <i className="is-accent" />
-              Predicción
-            </span>
-            <span>
-              <i />
-              Base
-            </span>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 const SCHEMATICS: Record<SchematicKind, ComponentType> = {
   sigep: SigepSchematic,
   erp: ErpSchematic,
   cloudops: CloudOpsSchematic,
   mercamax: MercamaxSchematic,
-  sivop: SivopSchematic,
   vocales: VocalesSchematic,
-  desercion: DesercionSchematic,
 };
 
 interface ProjectSchematicProps {
